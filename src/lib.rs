@@ -10,7 +10,7 @@ use thiserror::Error;
 use heapless::Vec;
 
 use mqttrs2::{Pid, QosPid};
-pub use mqttrs2::QoS;
+pub use mqttrs2::{QoS, LastWill};
 
 use crate::fmt::Debug2Format;
 

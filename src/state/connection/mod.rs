@@ -495,6 +495,7 @@ where NETWORK: TcpConnect, DNS: Dns {
 
     fn try_write_packet(&self, packet: &Packet<'_>) -> Result<bool, MqttError> {
         let mut send_buffer = self.send_buffer.borrow();
+        send_buffer.flip();
 
         match encode_slice(packet, send_buffer.writeable_data()) {
             Err(mqttrs2::Error::WriteZero) => Ok(false),
